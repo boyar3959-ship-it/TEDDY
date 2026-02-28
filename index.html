@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Gift For Simsy 🧸</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+    opacity:.8;
+}
+@keyframes float{
+    0%{transform:translateY(0);opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* card */
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    animation:pop 1s ease;
+    max-width:350px;
+}
+
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* teddy */
+.teddy{
+    font-size:120px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+h1{
+    color:#ff4d6d;
+    margin:10px 0;
+}
+
+p{
+    color:#555;
+    font-size:18px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff1e4d;
+    transform:scale(1.1);
+}
+
+.message{
+    margin-top:15px;
+    font-size:20px;
+    color:#ff4d6d;
+    display:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="teddy">🧸</div>
+    <h1>Dear Simsy ❤️</h1>
+    <p>This little teddy carries my hugs, smiles, and all my love just for you.</p>
+
+    <button onclick="showLove()">Open Your Teddy Gift 🎁</button>
+
+    <div class="message" id="loveMsg">
+        Simsy, you make my world brighter every day 💖
+    </div>
+</div>
+
+<script>
+function showLove(){
+    document.getElementById("loveMsg").style.display="block";
+}
+
+/* floating hearts */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
